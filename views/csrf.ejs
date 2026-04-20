@@ -1,0 +1,14 @@
+<h2>Skapa CSRF-länk</h2>
+<form action="/generate-csrf" method="post">
+  Till användare: <input type="text" name="toUser" placeholder="Användarnamn" required><br>
+  Summa: <input type="number" name="amount" placeholder="Summa" required><br>
+  <button type="submit">Generera Länk</button>
+</form>
+<% if (link) { %>
+    <h3>Länk:</h3>
+    <textarea rows="4" cols="50"><%- link %></textarea>
+  <% } %>
+<% if (generatedHtml) { %>
+  <h3>Genererad HTML-kod:</h3>
+  <textarea rows="10" cols="50"><%- generatedHtml %></textarea>
+<% } %>

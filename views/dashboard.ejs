@@ -1,0 +1,27 @@
+<h1>Storbanken</h1>
+<h2>Välkommen, <%= username %></h2>
+<p>Ditt saldo: $<%= user.balance %></p>
+<h3>Konton:</h3>
+<ul>
+  <% users.forEach(function(user) { %>
+    <li><%= user %></li>
+  <% }); %>
+</ul>
+<h3>Överför pengar</h3>
+<form action="/transfer" method="post">
+  Till användarnamn: <input type="text" name="to" required><br>
+  Summa: <input type="number" name="amount" required><br>
+  <button type="submit">Överför</button>
+</form>
+<% if (query.error === 'nofunds') { %>
+    <p style="color: red;">Du har inte tillräckligt med medel för den här överföringen.</p>
+  <% } %>
+  <% if (query.error === 'wrong') { %>
+    <p style="color: red;">Fel användare eller fel format på summan.</p>
+  <% } %>
+<h3>Transaktioner</h3>
+<ul>
+  <% transactions.forEach(function(t) { %>
+    <li><%= t.from %> -> <%= t.to %>: $<%= t.amount %></li>
+  <% }); %>
+</ul>
